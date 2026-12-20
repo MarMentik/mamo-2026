@@ -1,0 +1,10 @@
+data/
+.venv/
+__pycache__/
+.DS_Store
+validation.csv
+validation_winter.csv
+submission.csv
+submission_winter.csv
+mase_by_sku.csv
+ШПАРГАЛКА.md
