@@ -23,6 +23,77 @@ python3 -m venv .venv
 Проверено в чистой папке (новый venv, установка с нуля, запуск по этой инструкции):
 32 секунды на CPU, итоговый файл совпадает с загруженным на Kaggle байт в байт.
 
+## Запуск с нуля при проверке
+
+Этот раздел показывает полный путь: новая папка, получение кода из GitHub,
+добавление данных, установка библиотек и создание итогового файла.
+Команды выполнять по одной, дожидаясь окончания каждой.
+
+### Вариант для Linux
+
+Проверяющий создаёт рабочую папку, клонирует репозиторий и кладёт данные в `data/`:
+
+```bash
+git clone https://github.com/MarMentik/mamo-2026.git mamo-demo
+cd mamo-demo
+mkdir -p data
+# Проверяющий копирует сюда свои train.csv и test.csv:
+# data/train.csv и data/test.csv
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+time .venv/bin/python solution.py submit --strategy blend_winter --clip --output submission.csv
+```
+
+Если системный `python3` новее 3.12, вместо него использовать доступный
+`python3.12`, `python3.11`, `python3.10` или `python3.9`.
+
+Ожидаемая строка после запуска:
+
+```text
+Записано 4968 строк в submission.csv
+```
+
+Полученный `submission.csv` должен совпадать с файлом, загруженным на Kaggle как
+`submission_winter.csv`. Если эталонный файл доступен, сравнение выполняется так:
+
+```bash
+cmp submission.csv /путь/к/submission_winter.csv && echo "Файлы совпадают"
+```
+
+### Вариант для macOS студента
+
+На этом Mac команда `python3` может указывать на Python 3.15, под который нет
+готовых пакетов зафиксированных версий. Поэтому окружение создаётся через
+`/usr/bin/python3` (Python 3.9). Данные для репетиции берутся из рабочей папки курса.
+При официальной проверке данные предоставляет проверяющий.
+
+```bash
+cd ~/Desktop
+git clone https://github.com/MarMentik/mamo-2026.git mamo-demo
+cd mamo-demo
+mkdir -p data
+cp ~/Desktop/Учеба/МАМО/data/train.csv data/
+cp ~/Desktop/Учеба/МАМО/data/test.csv data/
+/usr/bin/python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+time .venv/bin/python solution.py submit --strategy blend_winter --clip --output submission.csv
+cmp submission.csv ~/Desktop/Учеба/МАМО/submission_winter.csv && echo "Файлы совпадают"
+```
+
+Если папка `mamo-demo` уже существует, использовать другое имя, например
+`mamo-demo2`, в командах `git clone` и `cd`.
+
+Ожидаемый результат:
+
+```text
+Записано 4968 строк в submission.csv
+Файлы совпадают
+```
+
+Установка занимает около минуты, сам прогноз считается меньше секунды.
+Во время установки можно отвечать на вопросы по решению. После получения файла
+можно дополнительно показать локальную проверку метрик из следующего раздела.
+
 ## Проверка на отложенных месяцах
 
 ```bash
