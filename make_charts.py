@@ -62,8 +62,8 @@ fig, ax = plt.subplots(figsize=(9, 4.2))
 x = np.arange(T)
 ax.plot(x, v, color=BLACK, lw=1.4, marker='.', ms=4, label='история')
 xf = np.arange(T - 1, T + 3)
-ax.plot(xf, np.r_[v[-1], pw], color=BLACK, lw=1.4, ls='--', marker='o', mfc='white', label='blend_winter (итог)')
-ax.plot(xf, np.r_[v[-1], pb], color=GRAY, lw=1.2, ls=':', marker='s', mfc='white', ms=4, label='blend 0.5/0.5')
+ax.plot(xf, np.r_[v[-1], pw], color=BLACK, lw=1.4, ls='--', marker='o', mfc='white', label='зимняя смесь 0.8/0.2 (итог)')
+ax.plot(xf, np.r_[v[-1], pb], color=GRAY, lw=1.2, ls=':', marker='s', mfc='white', ms=4, label='общая смесь 0.5/0.5')
 ax.axhline(med, color=GRAY, lw=1, ls='-.')
 ax.text(0.5, med + 12, f'медиана 12 мес = {med}', color=GRAY, fontsize=9)
 ax.axvspan(T - 0.5, T + 2.5, color=LIGHT, alpha=0.35, zorder=0)
@@ -82,8 +82,11 @@ colors = [BLACK if s == 'blend_winter' else (GRAY if s in ('seasonal_naive', 'la
 bars = ax.bar(range(len(strats)), vals, color=colors, edgecolor=BLACK, lw=0.8)
 for i, b in enumerate(bars):
     ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.006, f'{vals[i]:.3f}', ha='center', fontsize=9)
+ru = {'seasonal_naive': 'как год назад', 'last': 'как посл. месяц', 'mean12': 'среднее 12',
+      'median12': 'медиана 12', 'seasonal_mean2': 'сезон. 2 года', 'blend': 'смесь 0.5',
+      'blend_winter': 'зимняя смесь', 'trend_seasonal': 'сезон.×рост'}
 ax.set_xticks(range(len(strats)))
-ax.set_xticklabels(strats, rotation=30, ha='right', fontsize=9)
+ax.set_xticklabels([ru[s] for s in strats], rotation=30, ha='right', fontsize=9)
 ax.set_ylabel('WAPE (среднее по 4 окнам)')
 ax.set_ylim(0, 0.5)
 ax.set_title('Стратегии на основных окнах: черное - итог, серое - baseline', loc='left', fontweight='bold')
@@ -92,18 +95,21 @@ save(fig, 'wape_main')
 # 3. зимние окна
 fig, ax = plt.subplots(figsize=(9, 4.2))
 width = 0.26
-for k, (s, c) in enumerate([('seasonal_naive', LIGHT), ('blend', GRAY), ('blend_winter', BLACK)]):
+for k, (s, c, lab) in enumerate([('seasonal_naive', LIGHT, 'сезонный эталон'),
+                                 ('blend', GRAY, 'общая смесь 0.5/0.5'),
+                                 ('blend_winter', BLACK, 'итог: зимняя смесь')]):
     vals = [wape_at(c, s)[0] for c in WINTER]
     pos = np.arange(3) + (k - 1) * width
-    ax.bar(pos, vals, width, color=c, edgecolor=BLACK, lw=0.8, label=s)
+    ax.bar(pos, vals, width, color=c, edgecolor=BLACK, lw=0.8, label=lab)
     for p, val in zip(pos, vals):
         ax.text(p, val + 0.006, f'{val:.3f}', ha='center', fontsize=8)
 ax.set_xticks(range(3))
-ax.set_xticklabels([f'cutoff {c}' for c in WINTER])
+ax.set_xticklabels([f'сегодня {c}' for c in WINTER])
 ax.set_ylabel('WAPE')
-ax.set_ylim(0, 0.42)
-ax.set_title('Зимние окна: итоговая версия лучше сезонного baseline на каждом', loc='left', fontweight='bold')
-ax.legend(frameon=False, fontsize=9)
+ax.set_ylim(0, 0.46)
+ax.set_title('Зимние окна: итог лучше всех трёх эталонов на каждом окне', loc='left', fontweight='bold')
+ax.text(2, 0.435, 'серая - наша общая версия:\nна янв-2021 она чуть лучше итога', fontsize=8, color=GRAY, ha='center')
+ax.legend(frameon=False, fontsize=9, loc='upper left')
 save(fig, 'wape_winter')
 
 # 4. подбор веса
@@ -178,8 +184,9 @@ for ax, data, title in [(axes[0], pub, 'Public (30% строк)'), (axes[1], pri
     bars = ax.bar(range(len(data)), [v for _, v in data], color=cols, edgecolor=BLACK, lw=0.8)
     for b, (k, v) in zip(bars, data):
         ax.text(b.get_x() + b.get_width() / 2, v + 0.008, f'{v:.5f}', ha='center', fontsize=8)
+    ru = {'blend_winter': 'наш итог', 'seasonal': 'сезонный', 'last': 'посл. месяц', 'mean12': 'среднее 12'}
     ax.set_xticks(range(len(data)))
-    ax.set_xticklabels([k for k, _ in data], rotation=20, ha='right', fontsize=9)
+    ax.set_xticklabels([ru[k] for k, _ in data], rotation=20, ha='right', fontsize=9)
     ax.set_ylim(0, 0.65)
     ax.set_title(title, loc='left', fontweight='bold', fontsize=11)
 axes[1].annotate('запас 0.00085', (0.5, 0.58), fontsize=9, ha='center', color=GRAY)
