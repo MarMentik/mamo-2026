@@ -70,7 +70,7 @@ ax.axvspan(T - 0.5, T + 2.5, color=LIGHT, alpha=0.35, zorder=0)
 ax.set_xticks(list(range(0, T, 6)) + [T, T + 1, T + 2])
 ax.set_xticklabels([months[i] for i in range(0, T, 6)] + ['2021-12', '2022-01', '2022-02'], rotation=45, ha='right', fontsize=8)
 ax.set_ylabel('продажи, ШТ')
-ax.set_title('Товар 0: история и прогноз на три месяца', loc='left', fontweight='bold')
+ax.set_title('Пример: история товара и прогноз на три месяца', loc='left', fontweight='bold')
 ax.legend(frameon=False, fontsize=9)
 save(fig, 'sku0_forecast')
 
