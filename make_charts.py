@@ -182,7 +182,7 @@ for ax, data, title in [(axes[0], pub, 'Public (30% строк)'), (axes[1], pri
     ax.set_xticklabels([k for k, _ in data], rotation=20, ha='right', fontsize=9)
     ax.set_ylim(0, 0.65)
     ax.set_title(title, loc='left', fontweight='bold', fontsize=11)
-axes[1].annotate('запас 0.00085', (0.5, 0.36), fontsize=9, ha='center', color=GRAY)
+axes[1].annotate('запас 0.00085', (0.5, 0.58), fontsize=9, ha='center', color=GRAY)
 fig.suptitle('WAPE на Kaggle: итоговая версия ниже всех baseline', x=0.02, ha='left', fontweight='bold')
 fig.tight_layout(rect=(0, 0, 1, 0.94))
 save(fig, 'kaggle_results')
