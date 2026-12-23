@@ -178,7 +178,7 @@ ax.text(3.1, 1.03, 'годовой уровень = 1', color=GRAY, fontsize=9)
 ax.set_xticks(range(1, 13))
 ax.set_xlabel('месяц года')
 ax.set_ylabel('объем месяца / средний месяц')
-ax.set_title(f'Сезонный профиль по объему: зима ниже уровня у {below:.1%} товаров (полосы)', loc='left', fontweight='bold')
+ax.set_title(f'Сезонный профиль по объему: зима ниже уровня у {below:.1%} продающих товаров (полосы)', loc='left', fontweight='bold')
 save(fig, 'season_profile')
 
 # 8. Kaggle Public и Private
