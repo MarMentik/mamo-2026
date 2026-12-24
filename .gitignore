@@ -4,10 +4,10 @@ __pycache__/
 .DS_Store
 validation.csv
 validation_winter.csv
-submission.csv
 submission_winter.csv
 mase_by_sku.csv
 ШПАРГАЛКА.md
+ШПАРГАЛКА_ПО_СЛАЙДАМ.md
 КУРС_С_НУЛЯ.md
 submission_check.csv
 lgbm_experiment.py

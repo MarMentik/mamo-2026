@@ -53,12 +53,16 @@ time .venv/bin/python solution.py submit --strategy blend_winter --clip --output
 Записано 4968 строк в submission.csv
 ```
 
-Полученный `submission.csv` должен совпадать с файлом, загруженным на Kaggle как
-`submission_winter.csv`. Если эталонный файл доступен, сравнение выполняется так:
+Эталонный `submission.csv` закоммичен в репозиторий: он байт в байт совпадает с файлом,
+загруженным на Kaggle и участвующим в итоговом рейтинге. Проверка воспроизводимости:
 
 ```bash
-cmp submission.csv /путь/к/submission_winter.csv && echo "Файлы совпадают"
+git status --short
 ```
+
+После запуска вывод должен быть пустым: свежий файл совпал с эталоном.
+Если положить в папку `submission.csv`, скачанный с Kaggle (итоговая посылка),
+`git status --short` снова должен быть пустым — изменения не найдены, проверка успешна.
 
 ### Вариант для macOS студента
 
@@ -77,7 +81,7 @@ cp ~/Desktop/Учеба/МАМО/data/test.csv data/
 /usr/bin/python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 time .venv/bin/python solution.py submit --strategy blend_winter --clip --output submission.csv
-cmp submission.csv ~/Desktop/Учеба/МАМО/submission_winter.csv && echo "Файлы совпадают"
+git status --short   # вывод должен быть пустым: файл совпал с эталоном из репозитория
 ```
 
 Если папка `mamo-demo` уже существует, использовать другое имя, например
@@ -87,8 +91,9 @@ cmp submission.csv ~/Desktop/Учеба/МАМО/submission_winter.csv && echo "
 
 ```text
 Записано 4968 строк в submission.csv
-Файлы совпадают
 ```
+
+и пустой вывод `git status --short` (изменений нет).
 
 Установка занимает около минуты, сам прогноз считается меньше секунды.
 Во время установки можно отвечать на вопросы по решению. После получения файла
@@ -121,6 +126,7 @@ cmp submission.csv ~/Desktop/Учеба/МАМО/submission_winter.csv && echo "
 ## Структура
 
 - `solution.py` - стратегии прогноза, валидация, генерация сабмита;
+- `submission.csv` - эталонный итоговый файл (blend_winter + clip), совпадает с загруженным на Kaggle;
 - `evaluate_sku.py` - скрипт преподавателя для расчёта WAPE и MASE;
 - `REPORT.md` - отчёт: анализ данных, валидация, модели, метрики, выводы;
 - `requirements.txt` - зафиксированные версии библиотек;
