@@ -29,7 +29,6 @@ STRATEGIES = [
     'seasonal_mean2',   # среднее того же месяца за два прошлых года
     'blend',            # 0.5 * (как 12 мес назад) + 0.5 * (медиана за 12 мес)
     'blend_winter',     # зимняя версия: 0.8 * сезонность + 0.2 * медиана (проверено на зимних окнах)
-    'trend_seasonal',   # как 12 мес назад, умноженное на рост за год (ограничен 0.5..2)
 ]
 
 
@@ -77,16 +76,6 @@ def predict(values: np.ndarray, strategy: str) -> np.ndarray:
         seasonal = values[:, m - 12:m - 12 + HORIZON]
         level = np.median(values[:, -12:], axis=1, keepdims=True)
         return 0.8 * seasonal + 0.2 * level
-
-    if strategy == 'trend_seasonal':
-        seasonal = values[:, m - 12:m - 12 + HORIZON].copy()
-        if m >= 18:
-            now = values[:, -6:].sum(axis=1)
-            year_ago = values[:, m - 18:m - 12].sum(axis=1)
-            ratio = np.divide(now, year_ago, out=np.ones(n), where=year_ago > 0)
-            ratio = np.clip(ratio, 0.5, 2.0)
-            return seasonal * ratio[:, None]
-        return seasonal
 
     raise ValueError(f'Неизвестная стратегия: {strategy}')
 
